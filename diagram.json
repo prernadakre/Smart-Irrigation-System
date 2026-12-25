@@ -1,0 +1,47 @@
+{
+  "version": 1,
+  "author": "Smart Irrigation System",
+  "editor": "wokwi",
+  "parts": [
+    { "type": "board-esp32-devkit-v1", "id": "esp", "top": 50, "left": 50, "attrs": {} },
+    {
+      "type": "wokwi-potentiometer",
+      "id": "soil",
+      "top": 27.5,
+      "left": 345.4,
+      "attrs": { "value": "0" }
+    },
+    { "type": "wokwi-relay-module", "id": "relay", "top": 230, "left": 350, "attrs": {} },
+    { "type": "wokwi-led", "id": "led", "top": 230, "left": 570, "attrs": { "color": "green" } },
+    {
+      "type": "wokwi-resistor",
+      "id": "resistor",
+      "top": 230,
+      "left": 490,
+      "attrs": { "value": "220" }
+    },
+    {
+      "type": "wokwi-lcd1602",
+      "id": "lcd",
+      "top": 400,
+      "left": 350,
+      "attrs": { "pins": "i2c", "i2cAddress": "0x27" }
+    }
+  ],
+  "connections": [
+    [ "esp:3V3", "soil:VCC", "red", [] ],
+    [ "esp:GND.1", "soil:GND", "black", [] ],
+    [ "esp:34", "soil:SIG", "green", [] ],
+    [ "esp:5V", "relay:VCC", "red", [] ],
+    [ "esp:GND.1", "relay:GND", "black", [] ],
+    [ "esp:26", "relay:IN", "blue", [] ],
+    [ "esp:25", "resistor:1", "green", [] ],
+    [ "resistor:2", "led:A", "green", [] ],
+    [ "led:C", "esp:GND.1", "black", [] ],
+    [ "esp:5V", "lcd:VCC", "red", [] ],
+    [ "esp:GND.1", "lcd:GND", "black", [] ],
+    [ "esp:21", "lcd:SDA", "blue", [] ],
+    [ "esp:22", "lcd:SCL", "yellow", [] ]
+  ],
+  "dependencies": {}
+}
